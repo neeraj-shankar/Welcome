@@ -19,7 +19,11 @@ def get_greeting():
         "Let the festival of lights brighten your path to prosperity!",
         "May this Diwali bring joy, health and wealth to you!",
         "Sending you warm Diwali wishes!",
-        "May the divine light of Diwali illuminate your life!"
+        "May the divine light of Diwali illuminate your life!",
+        "दीपावली की हार्दिक शुभकामनाएं! 🪔",
+        "शुभ दीपावली! May Goddess Lakshmi bless you!",
+        "ॐ गं गणपतये नमः - Happy Diwali! 🕉️",
+        "दीप जलाएं, खुशियां मनाएं! Light the diyas, celebrate joy!"
     ]
 
     import random
