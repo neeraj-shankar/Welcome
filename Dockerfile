@@ -1,4 +1,7 @@
 # Use Python 3.11 slim image for smaller size
+# Alternative images if Docker Hub is down:
+# FROM python:3.11-alpine
+# FROM ghcr.io/python/python:3.11-slim
 FROM python:3.11-slim
 
 # Set working directory
