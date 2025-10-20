@@ -2,7 +2,9 @@ version: '3.8'
 
 services:
   diwali-app:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile  # Use Dockerfile.alpine if Docker Hub is down
     container_name: diwali-welcome
     ports:
       - "80:5000"  # Map host port 80 to container port 5000
