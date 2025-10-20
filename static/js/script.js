@@ -3,6 +3,8 @@
 class DiwaliWelcome {
     constructor() {
         this.musicPlaying = false;
+        this.activeFireworks = [];
+        this.animationFrames = [];
         this.init();
     }
 
@@ -76,6 +78,9 @@ class DiwaliWelcome {
         const colors = ['#FFD700', '#FF6B35', '#F59E0B', '#DC2626', '#7C2D12'];
         const particleCount = 15;
 
+        // Clear any previous fireworks that might still be visible
+        this.clearCanvas(ctx);
+
         for (let i = 0; i < particleCount; i++) {
             const angle = (Math.PI * 2 * i) / particleCount;
             const velocity = Math.random() * 3 + 2;
@@ -87,35 +92,68 @@ class DiwaliWelcome {
                 vy: Math.sin(angle) * velocity,
                 color: colors[Math.floor(Math.random() * colors.length)],
                 life: 1,
-                decay: Math.random() * 0.02 + 0.01
+                decay: Math.random() * 0.015 + 0.02  // Faster decay
             };
 
             this.animateFireworkParticle(ctx, particle);
         }
     }
 
+    // Clear canvas method
+    clearCanvas(ctx) {
+        // Cancel all active animation frames
+        this.animationFrames.forEach(frame => {
+            if (frame) cancelAnimationFrame(frame);
+        });
+        this.animationFrames = [];
+
+        // Clear the canvas completely
+        ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+
+        // Reset active fireworks array
+        this.activeFireworks = [];
+    }
+
     animateFireworkParticle(ctx, particle) {
         const animate = () => {
+            // Clear the particle's previous position (gradual fade)
+            ctx.save();
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.globalAlpha = 0.15;
+            ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+            ctx.restore();
+
+            // Draw the particle
             ctx.save();
             ctx.globalAlpha = particle.life;
             ctx.fillStyle = particle.color;
-            ctx.shadowBlur = 10;
+            ctx.shadowBlur = 6;
             ctx.shadowColor = particle.color;
 
             ctx.beginPath();
-            ctx.arc(particle.x, particle.y, 3, 0, Math.PI * 2);
+            ctx.arc(particle.x, particle.y, 2, 0, Math.PI * 2);
             ctx.fill();
             ctx.restore();
 
             particle.x += particle.vx;
             particle.y += particle.vy;
-            particle.vy += 0.1; // gravity
+            particle.vy += 0.08; // gravity
             particle.life -= particle.decay;
 
             if (particle.life > 0) {
-                requestAnimationFrame(animate);
+                const frameId = requestAnimationFrame(animate);
+                this.animationFrames.push(frameId);
+            } else {
+                // Remove this particle from active tracking
+                const index = this.activeFireworks.indexOf(particle);
+                if (index > -1) {
+                    this.activeFireworks.splice(index, 1);
+                }
             }
         };
+
+        // Add particle to active tracking
+        this.activeFireworks.push(particle);
         animate();
     }
 
@@ -149,11 +187,25 @@ class DiwaliWelcome {
                 this.createFirework(canvas.getContext('2d'), x, y);
             }
         });
+
+        // Clean up when page becomes hidden
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                const canvas = document.getElementById('fireworksCanvas');
+                const ctx = canvas.getContext('2d');
+                this.clearCanvas(ctx);
+            }
+        });
     }
 
     // Generate new wish from API
     async generateWish() {
         try {
+            // Clear any existing fireworks first
+            const canvas = document.getElementById('fireworksCanvas');
+            const ctx = canvas.getContext('2d');
+            this.clearCanvas(ctx);
+
             const response = await fetch('/api/greeting');
             const data = await response.json();
 
