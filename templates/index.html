@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Happy Diwali {{ year }} ✨</title>
+    <meta name="description" content="Wishing you a prosperous and joyful Diwali filled with light, happiness, and success!">
+    <meta name="keywords" content="Diwali, Festival of Lights, Happy Diwali, Prosperity, Joy">
+
+    <!-- Open Graph tags for social sharing -->
+    <meta property="og:title" content="✨ Happy Diwali {{ year }} ✨">
+    <meta property="og:description" content="May your Diwali be filled with light, laughter, and success.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="{{ url_for('static', filename='images/diwali-og.jpg') }}">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="✨ Happy Diwali {{ year }} ✨">
+    <meta name="twitter:description" content="May your Diwali be filled with light, laughter, and success.">
+
+    <!-- Preload fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Great+Vibes&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='images/diwali-favicon.ico') }}">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <!-- Skip button for accessibility -->
+    <button class="skip-btn" onclick="skipAnimation()" aria-label="Skip animation and go to main content">
+        Skip Animation
+    </button>
+
+    <!-- Main container -->
+    <div class="container" id="mainContainer">
+        <!-- Background particles -->
+        <div class="particles" id="particles"></div>
+
+        <!-- Floating diyas -->
+        <div class="floating-diyas">
+            <div class="diya diya-1">🪔</div>
+            <div class="diya diya-2">🪔</div>
+            <div class="diya diya-3">🪔</div>
+            <div class="diya diya-4">🪔</div>
+            <div class="diya diya-5">🪔</div>
+        </div>
+
+        <!-- Main content -->
+        <main class="welcome-content" role="main">
+            <!-- Logo placeholder -->
+            <div class="logo-container">
+                <div class="logo">
+                    <span class="logo-text">🎆 Diwali {{ year }} 🎆</span>
+                </div>
+            </div>
+
+            <!-- Main greeting -->
+            <h1 class="main-greeting" id="mainGreeting">
+                ✨ Happy Diwali ✨
+            </h1>
+
+            <!-- Subtext -->
+            <p class="sub-greeting" id="subGreeting">
+                May your Diwali be filled with light, laughter, and success.
+            </p>
+
+            <!-- From message -->
+            <div class="from-message">
+                <span class="from-text">~ Warm wishes from <strong>Neeraj Shankar</strong> ~</span>
+            </div>
+
+            <!-- Countdown/Year display -->
+            <div class="year-display">
+                <span class="year-text">Wishing you a prosperous year ahead in {{ year }}!</span>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="generateWish()" aria-label="Get a new Diwali greeting">
+                    ✨ New Wish ✨
+                </button>
+                <button class="btn btn-secondary" onclick="toggleMusic()" aria-label="Toggle background music">
+                    🎵 Music
+                </button>
+                <button class="btn btn-disabled" disabled aria-label="Website launching soon">
+                    🚀 Launching Soon
+                </button>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© {{ year }} Neeraj Shankar | Made with ❤️ for Diwali</p>
+        </footer>
+    </div>
+
+    <!-- Fireworks canvas -->
+    <canvas id="fireworksCanvas"></canvas>
+
+    <!-- Audio (optional) -->
+    <audio id="backgroundMusic" loop preload="none">
+        <source src="{{ url_for('static', filename='audio/diwali-music.mp3') }}" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
